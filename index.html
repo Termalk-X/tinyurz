@@ -6,7 +6,9 @@
 <title>Tinyurz - bahasa pemrograman mungil berbasis IdL</title>
 <meta name="description" content="Tinyurz (.tyz): bahasa pemrograman mungil berbasis IdL (Indonesian Language), lebih sederhana dari PleXity. Tinyurz untuk program konsol dan peladen, TinyurzScript untuk skrip halaman web.">
 <meta name="theme-color" content="#0b1220">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314b8a6'/%3E%3Ctext x='32' y='44' font-size='34' font-family='monospace' font-weight='700' text-anchor='middle' fill='%230b1220'%3ETy%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b1220">
 <style>
 :root{--bg:#0b1220;--bg2:#101a2e;--card:#14213a;--line:#25375a;--fg:#e6edf7;--mut:#9fb0cc;--ak:#14b8a6;--ak2:#38bdf8;--warn:#f59e0b}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -19,6 +21,8 @@ pre code{background:none;border:0;padding:0}
 nav{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.15rem;color:var(--fg);text-decoration:none;margin-right:auto}
+.logo-img{width:30px;height:30px;border-radius:8px;display:block}
+.hero-logo{display:block;width:min(360px,75%);height:auto;margin:0 auto 18px}
 .logo{width:30px;height:30px;border-radius:8px;background:var(--ak);color:#0b1220;display:grid;place-items:center;font:700 15px ui-monospace,monospace}
 .menu{display:flex;gap:16px;flex-wrap:wrap}.menu a{color:var(--mut);text-decoration:none;font-size:.95rem}.menu a:hover{color:var(--fg)}
 .cek{position:absolute;opacity:0;pointer-events:none}.ikon{display:none;cursor:pointer;font-size:1.6rem;line-height:1;padding:4px 8px}
@@ -66,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);tex
 <body>
 <nav>
 <div class="wrap">
-<a class="brand" href="#atas"><span class="logo">Ty</span> Tinyurz</a>
+<a class="brand" href="#atas"><img class="logo-img" src="icon-64.png" width="30" height="30" alt=""> Tinyurz</a>
 <input type="checkbox" id="cek" class="cek" aria-label="Buka menu"><label for="cek" class="ikon" aria-hidden="true">&#9776;</label>
 <div class="menu"><a href="#jenis">Dua jenis</a><a href="#mungil">Mungil</a><a href="#contoh">Contoh</a><a href="#coba">Coba</a><a href="dokumentasi.html">Dokumentasi</a><a href="#mulai">Mulai</a><a href="#tanya">Tanya jawab</a></div>
 </div>
@@ -74,7 +78,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);tex
 
 <header class="hero" id="atas">
 <div class="wrap">
-<span class="badge">Tinyurz 0.3 &middot; berkas .tyz</span>
+<img class="hero-logo" src="logo.png" width="360" height="120" alt="Tinyurz">
+<span class="badge">Tinyurz 0.5 &middot; berkas .tyz</span>
 <h1>Bahasa pemrograman <span>mungil</span> berbasis IdL</h1>
 <p class="lead"><b>IdL (Indonesian Language)</b>: kata kunci dan pesan galat berbahasa Indonesia, sintaks ringkas tanpa kurung kurawal, dan <b>lebih sederhana dari PleXity</b>. Tulis program konsol dan peladen dengan <b>Tinyurz</b>, atau halaman web interaktif dengan <b>TinyurzScript</b>.</p>
 <div class="acts"><a class="btn" href="#coba">Coba di browser</a><a class="btn alt" href="dokumentasi.html">Baca dokumentasi</a></div>
@@ -292,18 +297,18 @@ node plexity-node/tinyurz.js --ke-pxy halo.tyz</code></pre></li>
 <h2>Tanya jawab</h2>
 <details><summary>Apakah Tinyurz dan TinyurzScript sama sintaksnya?</summary><p>Dasarnya sama: variabel, percabangan, perulangan, fungsi, daftar, kamus, dan blok dengan indentasi. Bedanya ada di perintah khas: Tinyurz punya <code>cetak</code>, <code>tanya</code>, berkas, dan <code>layani</code>; TinyurzScript punya <code>saat</code>, <code>@id</code>, <code>isi</code>, dan kawan-kawannya. Perintah milik jenis lain ditolak dengan pesan yang jelas.</p></details>
 <details><summary>Apa bedanya dengan PleXity?</summary><p>PleXity adalah bahasa pemrograman lengkap yang jadi mesin di bawahnya. Tinyurz adalah bahasa mungil berbasis IdL yang lebih sederhana: hanya 26 kata kunci inti, tanpa kelas, generator, async, atau impor, dengan perintah khas yang ringkas. Tinyurz dikompilasi ke PleXity.</p></details>
-<details><summary>Apakah Tinyurz punya mesin sendiri?</summary><p>Belum. Saat ini Tinyurz 0.3 dikompilasi ke PleXity dan memakai mesin yang sama, jadi nomor baris galat tetap tepat. Mesin terpisah adalah tahap pengembangan berikutnya.</p></details>
+<details><summary>Apakah Tinyurz punya mesin sendiri?</summary><p>Belum. Saat ini Tinyurz 0.5 dikompilasi ke PleXity dan memakai mesin yang sama, jadi nomor baris galat tetap tepat. Mesin terpisah adalah tahap pengembangan berikutnya.</p></details>
 <details><summary>Bagaimana melihat hasil kompilasinya?</summary><p>Jalankan <code>node plexity-node/tinyurz.js --ke-pxy berkas.tyz</code>, atau di PleXity: <code>tyz.ke_pxy(kode, "mandiri")</code>.</p></details>
 <details><summary>Apakah bisa dipakai di HP?</summary><p>Bisa. Halaman web berjalan di browser HP, dan program konsol berjalan di Termux dengan Node.js.</p></details>
 </div>
 </section>
 
-<footer><div class="wrap">Tinyurz 0.3 &middot; berbasis IdL &middot; dibangun di atas PleXity &middot; berkas <code>.tyz</code></div></footer>
+<footer><div class="wrap">Tinyurz 0.5 &middot; berbasis IdL &middot; dibangun di atas PleXity &middot; berkas <code>.tyz</code></div></footer>
 
 <script src="plexity-runtime.js"></script>
 <script>
 (function(){
-var EX = {"halo": {"judul": "Halo (Tinyurz)", "jenis": "mandiri", "kode": "#!/Tinyurz\n# Tinyurz mandiri: program konsol seperti skrip Node\ncetak \"Halo dari Tinyurz!\"\nnama = tanya(\"Siapa namamu? \")\ncetak \"Selamat datang, {nama}!\"\n", "html": ""}, "tebak": {"judul": "Tebak angka (Tinyurz)", "jenis": "mandiri", "kode": "#!/Tinyurz\n# Tinyurz mandiri: tebak angka 1 sampai 10\ncetak \"Tebak angka 1 sampai 10!\"\nrahasia = acak.antara(1, 10)\nselama benar\n    tebakan = angka(tanya(\"Tebakanmu? \"))\n    jika tebakan == rahasia\n        cetak \"Benar! Angkanya {rahasia}.\"\n        putus\n    lain jika tebakan < rahasia\n        cetak \"Terlalu kecil.\"\n    lain\n        cetak \"Terlalu besar.\"\n", "html": ""}, "hitung": {"judul": "Penghitung (TinyurzScript)", "jenis": "sc", "kode": "#!/TinyurzScript\n# Tinyurz: penghitung klik\nn = 0\n\nsaat klik @tambah\n    n += 1\n    isi @angka n\n\nsaat klik @reset\n    n = 0\n    isi @angka n\n", "html": "<p>Hitungan: <strong id=\"angka\">0<\/strong><\/p><button id=\"tambah\">Tambah satu<\/button> <button id=\"reset\">Atur ulang<\/button>"}, "sapa": {"judul": "Sapaan (TinyurzScript)", "jenis": "sc", "kode": "#!/TinyurzScript\n# Tinyurz: sapaan langsung saat mengetik\nsaat ketik @nama\n    nama = isian.bersih()\n    jika nama == \"\"\n        isi @salam \"Halo! Siapa namamu?\"\n    lain\n        isi @salam \"Halo, {nama}! Selamat belajar Tinyurz.\"\n", "html": "<label for=\"nama\">Namamu<\/label> <input id=\"nama\" type=\"text\"><p id=\"salam\">Halo! Siapa namamu?<\/p>"}};
+var EX = {"halo": {"judul": "Halo (Tinyurz)", "jenis": "mandiri", "kode": "#!/Tinyurz\n# Tinyurz mandiri: program konsol seperti skrip Node\ncetak \"Halo dari Tinyurz!\"\nnama = tanya(\"Siapa namamu? \")\ncetak \"Selamat datang, {nama}!\"\n", "html": ""}, "tebak": {"judul": "Tebak angka (Tinyurz)", "jenis": "mandiri", "kode": "#!/Tinyurz\n# Tinyurz mandiri: tebak angka 1 sampai 10\ncetak \"Tebak angka 1 sampai 10!\"\nrahasia = acak.antara(1, 10)\nselama benar\n    tebakan = angka(tanya(\"Tebakanmu? \"))\n    jika tebakan == rahasia\n        cetak \"Benar! Angkanya {rahasia}.\"\n        putus\n    lain jika tebakan < rahasia\n        cetak \"Terlalu kecil.\"\n    lain\n        cetak \"Terlalu besar.\"\n", "html": ""}, "hitung": {"judul": "Penghitung (TinyurzScript)", "jenis": "sc", "kode": "#!/TinyurzScript\n# Tinyurz: penghitung klik\nn = 0\n\nsaat klik @tambah\n    n += 1\n    isi @angka n\n\nsaat klik @reset\n    n = 0\n    isi @angka n\n", "html": "<p>Hitungan: <strong id=\"angka\">0<\/strong><\/p><button id=\"tambah\">Tambah satu<\/button> <button id=\"reset\">Atur ulang<\/button>"}, "sapa": {"judul": "Sapaan (TinyurzScript)", "jenis": "sc", "kode": "#!/TinyurzScript\n# Tinyurz: sapaan langsung saat mengetik\nsaat ketik @nama\n    nama = isian.bersih()\n    jika nama == \"\"\n        isi @salam \"Halo! Siapa namamu?\"\n    lain\n        isi @salam \"Halo, {nama}! Selamat belajar Tinyurz.\"\n", "html": "<label for=\"nama\">Namamu<\/label> <input id=\"nama\" type=\"text\"><p id=\"salam\">Halo! Siapa namamu?<\/p>"}, "buang": {"judul": "Buang dan kosongkan (TinyurzScript)", "jenis": "sc", "kode": "#!/TinyurzScript\n# Tinyurz 0.5: kosongkan isi dan buang elemen\nsaat klik @bersih\n    kosongkan @catatan\n\nsaat klik @buang\n    buang @kartu\n", "html": "<div id=\"kartu\"><p>Kartu ini bisa dibuang.<\/p><\/div><ul id=\"catatan\"><li>Satu<\/li><li>Dua<\/li><\/ul><button id=\"bersih\">Kosongkan catatan<\/button> <button id=\"buang\">Buang kartu<\/button>"}};
 var pilih=document.getElementById('pilih'),kode=document.getElementById('kode'),keluar=document.getElementById('keluar'),web=document.getElementById('web'),info=document.getElementById('info'),rt=document.getElementById('rt');
 Object.keys(EX).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=EX[k].judul;pilih.appendChild(o);});
 function muat(){var e=EX[pilih.value];kode.value=e.kode;keluar.textContent='Keluaran muncul di sini.';web.hidden=true;keluar.hidden=false;info.textContent=e.jenis==='sc'?'TinyurzScript: berjalan di pratinjau halaman di sebelah kanan.':'Tinyurz mandiri: keluaran konsol di sebelah kanan. Masukan lewat kotak dialog.';}

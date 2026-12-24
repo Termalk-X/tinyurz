@@ -1,6 +1,6 @@
 const PlexityCore = (function () {
 "use strict";
-const VERSION = "10.9.1 RUNZ";
+const VERSION = "11 DF5";
 const MAX_DEPTH = 5000;
 const KEYWORD_DOCS = {"tulis": "Cetak ke layar: tulis \"Halo {nama}\"", "jika": "Percabangan: jika x > 1 { ... }", "lain": "Cabang lain: lain { ... } atau lain jika ...", "pilih": "Pilih nilai: pilih x { kasus 1 { ... } bawaan { ... } }", "kasus": "Satu cabang di dalam 'pilih' (boleh banyak nilai: kasus 1, 2)", "bawaan": "Cabang cadangan di dalam 'pilih'", "selama": "Ulangi selama kondisi benar", "ulang": "Ulang N kali: ulang 3 { } atau ulang i = 1 sampai 5 { }", "sampai": "Batas akhir pada 'ulang i = a sampai b'", "langkah": "Loncatan pada 'ulang': ulang i = 10 sampai 0 langkah -2", "untuk": "Ulangi isi daftar/teks/kamus: untuk x dalam data { }", "dalam": "Penghubung 'untuk' dan operator keanggotaan: 3 dalam [1,2,3]", "putus": "Hentikan perulangan", "lanjut": "Lompat ke iterasi berikutnya", "fungsi": "Buat fungsi (boleh dipanggil sebelum ditulis): fungsi sapa(nama = \"dunia\") { }", "kembali": "Kembalikan nilai dari fungsi", "coba": "Jalankan blok yang mungkin gagal", "tangkap": "Tangani error dari 'coba': tangkap e { }", "lempar": "Buat error sendiri: lempar \"pesan\"", "ambil": "Muat file .pxy lain: ambil \"alat.pxy\"", "benar": "Nilai logika benar", "salah": "Nilai logika salah", "kosong": "Nilai kosong", "dan": "Operator logika DAN", "atau": "Operator logika ATAU", "tidak": "Operator logika TIDAK", "lewati": "Tidak melakukan apa-apa (pengisi blok kosong)", "pastikan": "Periksa syarat: pastikan x > 0, \"x harus positif\"", "akhirnya": "Blok yang selalu jalan setelah coba/tangkap: akhirnya { }", "kelas": "Buat kelas: kelas Hewan turunan Induk { fungsi bangun(nama) { ini.nama = nama } }", "turunan": "Mewarisi kelas lain pada 'kelas'", "adalah": "Sama dengan (==): x adalah kosong", "bukan": "Tidak sama dengan (!=): x bukan kosong", "hasilkan": "Kumpulkan nilai ke daftar hasil fungsi: hasilkan x", "serentak": "Fungsi serentak (async): serentak fungsi ambil_data() { }", "tunggu": "Tunggu hasil fungsi serentak: hasil = tunggu ambil_data()", "dengan": "Blok yang menutup sumber otomatis: dengan buka(\"a.txt\") sebagai f { }", "sebagai": "Memberi nama pada 'dengan'", "tetap": "Konstanta yang tidak bisa diubah: tetap PI2 = 6.28", "uji": "Blok uji otomatis: uji \"nama\" { pastikan 1 + 1 adalah 2 }"};
 const SOFT_DOCS = {"akhir": "Penutup blok tanpa kurung kurawal: jika x > 5 ... akhir", "hapuskan": "Hapus (del): hapuskan x, hapuskan daftar[0], hapuskan kamus[\"a\"]", "umum": "Variabel global (global): umum total, di dalam fungsi", "luar": "Variabel fungsi pembungkus (nonlocal): luar hitung", "dari": "Ambil sebagian berkas (from): dari \"alat.pxy\" ambil sapa, pamit", "lambda": "Fungsi kecil gaya Python: lambda x, y => x + y", "ataujika": "Sama dengan 'lain jika' (elif): ataujika kondisi { }", "sukses": "Blok try-else: jalan jika 'coba' tidak error: sukses { }", "hasilkan_dari": "Hasilkan semua isi (yield from): hasilkan_dari daftar", "ketika": "Peristiwa di halaman web: ketika klik \"#tombol\" { ... }, juga ketika setiap 1000 { ... } dan ketika setelah 2000 { ... }", "cetak": "Fungsi cetak (print): cetak(\"halo\", 5)", "adalah bukan": "Bukan sama dengan (is not): x adalah bukan kosong"};
@@ -330,6 +330,12 @@ class Parser {
       const values = [this.expression()];
       while (this.isOp(",")) { this.advance(); values.push(this.expression()); }
       return { type: "MultiAssign", targets, values, line: tok.line };
+    }
+    if (expr.type === "ListLiteral" && this.isOp("=") && expr.elements.length && expr.elements.every((e) => e.type === "Variable" || (e.type === "Spread" && e.value.type === "Variable"))) {
+      const targets = expr.elements.map((e) => (e.type === "Spread" ? { type: "Starred", target: e.value } : e));
+      if (targets.filter((q) => q.type === "Starred").length > 1) throw new PlexityError("hanya boleh ada satu '*' pada penugasan banyak.", tok.line);
+      this.advance();
+      return { type: "MultiAssign", targets, values: [this.expression()], line: tok.line };
     }
     if (this.current.type === "OP" && ASSIGN_OPS.has(this.current.value)) {
       const op = this.advance().value;
@@ -1974,6 +1980,7 @@ class Interpreter {
     for (const [nm, tg, vd] of NAMES92) EL92[nm] = vd ? ((a) => { needN(nm, a, 0, 1); return el92(nm, tg, null, a.length ? a[0] : null); }) : ((a) => { needN(nm, a, 0, 2); return el92(nm, tg, a.length ? a[0] : null, a.length > 1 ? a[1] : null); });
     mod("tyz", {
       inti: (a) => { needN("inti", a, 0); return TYZ_INTI.slice(); },
+      modul: (a) => { needN("modul", a, 0); return TYZ_MODUL.slice(); },
       ke_pxy: (a) => { needN("ke_pxy", a, 1, 2); const j = a.length > 1 ? S2("ke_pxy", a[1]).toLowerCase() : null; if (j !== null && !["sc", "mandiri"].includes(j)) throw bad91("Jenis", j, ["sc", "mandiri"], "ke_pxy"); return tyzKompilasi(toText(a[0]), j); },
       jenis: (a) => { needN("jenis", a, 1); const sh = tyzShebang(toText(a[0])); return sh === "sc" ? "TinyurzScript" : sh === "mandiri" ? "Tinyurz" : null; },
       versi: (a) => { needN("versi", a, 0); return TYZ_VERSI; },
@@ -5345,7 +5352,7 @@ function periksa8(source) {
 
 
 // ---------------- Tinyurz (.tyz): bahasa skrip web mungil, dikompilasi ke PleXity ----------------
-const TYZ_VERSI = "0.3";
+const TYZ_VERSI = "0.5";
 function tyzSplit(s) {
   const out = []; let i = 0, cur = "";
   const flush = () => { if (cur) { out.push({ t: "c", v: cur }); cur = ""; } };
@@ -5364,7 +5371,7 @@ function tyzSplit(s) {
 function tyzSc(src) {
   const lines = String(src).replace(/\r\n?/g, "\n").split("\n"), out = []; let triple = null;
   const SEL = "\u0001([#.][\\w-]+)\u0001";
-  const CMD = { isi: ["isi", true], atur: ["nilai", true], html: ["atur_html", true], tambah: ["tambah", true], tampil: ["tampilkan", false], sembunyi: ["sembunyikan", false], fokus: ["fokus", false], gulir: ["gulir", false], beri_kelas: ["tambah_kelas", true], cabut_kelas: ["hapus_kelas", true], ganti_kelas: ["ganti_kelas", true] };
+  const CMD = { isi: ["isi", true], atur: ["nilai", true], html: ["atur_html", true], tambah: ["tambah", true], tampil: ["tampilkan", false], sembunyi: ["sembunyikan", false], fokus: ["fokus", false], gulir: ["gulir", false], beri_kelas: ["tambah_kelas", true], cabut_kelas: ["hapus_kelas", true], ganti_kelas: ["ganti_kelas", true], buang: ["hapus", false], kosongkan: ["kosongkan", false] };
   const EVT = ["klik", "dobel_klik", "ketik", "ubah", "kirim", "tekan", "lepas", "masuk", "keluar", "fokus", "kabur"];
   const cnt = (s, t) => s.split(t).length - 1;
   for (let n = 0; n < lines.length; n++) {
@@ -5376,7 +5383,7 @@ function tyzSc(src) {
     const seg = tyzSplit(body); let code = "", tail = "";
     for (const p of seg) { if (p.t === "c") code += p.v.replace(/(^|[^\w@])@(\.?[A-Za-z_][\w-]*)/g, (m, pre, id) => pre + "\u0001" + (id[0] === "." ? id : "#" + id) + "\u0001"); else if (p.t === "s") code += p.v; else tail = " " + p.v; }
     let c = code.replace(/\s+$/, ""), m;
-    if (/^(layani|simpan_ke|tambah_ke)\b/.test(c)) throw new PlexityError("TinyurzScript tidak punya '" + c.split(/\s/)[0] + "'. Itu perintah Tinyurz mandiri; tulis #!/Tinyurz di baris pertama.", ln);
+    if (/^(layani|simpan_ke|tambah_ke|pakai)\b/.test(c)) throw new PlexityError("TinyurzScript tidak punya '" + c.split(/\s/)[0] + "'. Itu perintah Tinyurz mandiri; tulis #!/Tinyurz di baris pertama.", ln);
     tyzInti(c.replace(/\u0001/g, "@"), ln);
     if ((m = new RegExp("^saat\\s+([A-Za-z_]+)\\s+" + SEL + "\\s*:?$").exec(c))) {
       if (!EVT.includes(m[1])) throw new PlexityError("Tinyurz: kejadian '" + m[1] + "' tidak dikenal setelah 'saat'. Pilihan: " + EVT.join(", ") + ".", ln);
@@ -5404,7 +5411,30 @@ function tyzSc(src) {
 
 const TYZ_DILARANG = { kelas: "kelas (pemrograman berorientasi objek)", turunan: "pewarisan kelas", hasilkan: "generator (hasilkan)", hasilkan_dari: "generator (hasilkan_dari)", serentak: "fungsi serentak", tunggu: "'tunggu'", dengan: "blok 'dengan'", tetap: "konstanta 'tetap' (pakai variabel biasa)", uji: "blok 'uji'", pastikan: "'pastikan' (pakai jika dan lempar)", akhirnya: "blok 'akhirnya'", sukses: "blok 'sukses'", hapuskan: "'hapuskan'", umum: "'umum' (tidak perlu: variabel luar ikut berubah otomatis)", luar: "'luar' (tidak perlu)", dari: "impor 'dari ... ambil'", ambil: "impor 'ambil'", pilih: "'pilih' (pakai jika dan lain jika)", kasus: "'kasus'", bawaan: "'bawaan'", akhir: "penutup 'akhir' (pakai indentasi)" };
 const TYZ_INTI = ["tulis", "jika", "lain", "ataujika", "selama", "ulang", "sampai", "langkah", "untuk", "dalam", "putus", "lanjut", "fungsi", "kembali", "coba", "tangkap", "lempar", "lewati", "dan", "atau", "tidak", "bukan", "adalah", "benar", "salah", "kosong"];
+const TYZ_MODUL = ["acak", "waktu", "tanggal", "matematika", "json"];
+const TYZ_SEMUA_MODUL = new Set(["acak", "algoritma", "aljabar", "analisis", "bagan", "bilangan", "bit", "collxections", "csv", "decxmal", "deret", "difflxib", "ejaan", "ekstrak", "fisika", "functxools", "geometri", "graf", "grafik", "hash", "heapxq", "itertxools", "jam", "jelajah", "json", "kalender", "kasir", "kata", "kesehatan", "kode", "koleksi", "kompleks", "kura", "logika", "masak", "matematika", "matriks", "musik", "naskah", "numpxy", "palsu", "pandxas", "pecahan", "peladen", "peluang", "penanggalan", "pengaturan", "permainan", "peta", "pola", "rapi", "rapor", "regex", "rumus", "sandi", "satuan", "scipxy", "secrxets", "simulasi", "sistem", "situs", "sklxearn", "soket", "statistik", "struktur", "susunan", "sympxy", "tampil", "tanggal", "textxwrap", "timxeit", "tyz", "uang", "url", "uuid", "validasi", "vektor", "waktu", "warna", "web"]);
+let TYZ_DIK = new Set();
+function tyzDikenal(src) {
+  const s = new Set(), t = String(src), add = (x) => { const n = String(x).replace(/^\*+/, "").replace(/=.*$/, "").trim(); if (/^[A-Za-z_]\w*$/.test(n)) s.add(n); };
+  for (const m of t.matchAll(/(?:^|[^\w.])([A-Za-z_]\w*)\s*(?:\*\*|\/\/|[-+*\/%])?=(?!=)/gm)) s.add(m[1]);
+  for (const m of t.matchAll(/\buntuk\s+([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s+dalam/g)) m[1].split(",").forEach(add);
+  for (const m of t.matchAll(/\bfungsi\s+\w+\s*\(([^)]*)\)/g)) m[1].split(",").forEach(add);
+  for (const m of t.matchAll(/\btangkap\s+([A-Za-z_]\w*)/g)) add(m[1]);
+  return s;
+}
+function tyzModulCek(c, ln) {
+  for (const p of tyzSplit(c)) {
+    if (p.t !== "c") continue;
+    const re = /(^|[^\w.@\u0001])([A-Za-z_]\w*)\s*\./g; let m;
+    while ((m = re.exec(p.v))) {
+      const nm = m[2];
+      if (!TYZ_SEMUA_MODUL.has(nm) || TYZ_MODUL.includes(nm) || TYZ_DIK.has(nm)) continue;
+      throw new PlexityError("Tinyurz tidak menyertakan modul '" + nm + "'. Modul Tinyurz hanya: " + TYZ_MODUL.join(", ") + ". Tinyurz sengaja dibuat mungil; untuk modul lain pakai PleXity (.pxy).", ln);
+    }
+  }
+}
 function tyzInti(c, ln) {
+  tyzModulCek(c, ln);
   if (/(^|[^\w])lambda\b|=>/.test(c)) throw new PlexityError("Tinyurz tidak punya fungsi lambda. Tinyurz sengaja dibuat mungil; pakai 'fungsi' biasa, atau PleXity (.pxy) untuk fitur itu.", ln);
   const m = /^([A-Za-z_]\w*)/.exec(c); if (!m || !Object.prototype.hasOwnProperty.call(TYZ_DILARANG, m[1])) return;
   if (/^\s*[=(.,\[\]+\-*\/%]/.test(c.slice(m[1].length)) && m[1] !== "ambil") return;
@@ -5441,6 +5471,11 @@ function tyzMandiri(src) {
       c = "fungsi " + nm + "(p, parameter = p[\"parameter\"], kueri = p[\"kueri\"], data = p[\"json\"], formulir = p[\"formulir\"])";
     } else if (!srv && /^(ambil|kirim|ubah|tambal|hapus)\s+["']/.test(c) && !/^ambil\s/.test(c)) {
       throw new PlexityError("Tinyurz: rute '" + c.split(/\s/)[0] + "' hanya boleh di dalam blok 'layani PORT'.", ln);
+    } else if ((m = /^pakai\s+("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\s+([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)$/.exec(c))) {
+      if (!/\.tyz["']$/i.test(m[1])) throw new PlexityError("Tinyurz: 'pakai' hanya memuat berkas .tyz.", ln);
+      c = "dari " + m[1] + " ambil " + m[2];
+    } else if (/^pakai\b/.test(c)) {
+      throw new PlexityError("Tinyurz: 'pakai' berbentuk: pakai \"alat.tyz\" nama1, nama2.", ln);
     } else if ((m = /^cetak\s+(?![(=,])(.+)$/.exec(c))) { c = "tulis " + m[1]; }
     else if ((m = /^(simpan_ke|tambah_ke)\s+("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[A-Za-z_]\w*)\s+(.+)$/.exec(c))) { c = (m[1] === "simpan_ke" ? "tulis_file(" : "tambah_file(") + m[2] + ", " + m[3] + ")"; }
     else if (/^(simpan_ke|tambah_ke)\b/.test(c)) throw new PlexityError("Tinyurz: '" + c.split(/\s/)[0] + "' berbentuk: " + c.split(/\s/)[0] + " \"berkas.txt\" isi.", ln);
@@ -5465,7 +5500,8 @@ function tyzKompilasi(src, jenis) {
   const s = String(src), sh = tyzShebang(s);
   if (jenis === "sc" && sh === "mandiri") throw new PlexityError("Skrip ini Tinyurz mandiri (#!/Tinyurz) dan tidak bisa dipasang di halaman web. Ganti baris pertama menjadi #!/TinyurzScript.", 1);
   const j = jenis || sh || "sc";
-  return j === "mandiri" ? tyzMandiri(s) : tyzSc(s);
+  TYZ_DIK = tyzDikenal(s);
+  return (j === "mandiri" ? tyzMandiri(s) : tyzSc(s)).replace(/^((?:[ \t]*\r?\n)*[ \t]*)#!/, "$1# !");
 }
 function tyzMaybe(src, opts) { const j = tyzJenis(src, opts); return j ? tyzKompilasi(src, j) : String(src); }
 
@@ -5538,7 +5574,7 @@ function helpText() {
   return L.join("\n");
 }
 
-const api = { VERSION, PlexityError, Lexer, Parser, Interpreter, run, check, meta, helpText, toText, KEYWORD_DOCS, periksa(source) { return periksa8(tyzMaybe(source)); }, tyz: tyzKompilasi, TYZ_INTI, tyzBerkas: (s) => tyzKompilasi(s, tyzShebang(String(s)) ? undefined : "mandiri"), TYZ_VERSI, explain(source, message) { return buildHelp(source, message, new Interpreter({ io: {} })); } };
+const api = { VERSION, PlexityError, Lexer, Parser, Interpreter, run, check, meta, helpText, toText, KEYWORD_DOCS, periksa(source) { return periksa8(tyzMaybe(source)); }, tyz: tyzKompilasi, TYZ_INTI, TYZ_MODUL, tyzBerkas: (s) => tyzKompilasi(s, tyzShebang(String(s)) ? undefined : "mandiri"), TYZ_VERSI, explain(source, message) { return buildHelp(source, message, new Interpreter({ io: {} })); } };
 return api;
 })()
 

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dokumentasi Tinyurz 0.3</title>
-<meta name="description" content="Dokumentasi Tinyurz 0.3: bahasa pemrograman mungil berbasis IdL (Indonesian Language), lebih sederhana dari PleXity.">
+<title>Dokumentasi Tinyurz 0.5</title>
+<meta name="description" content="Dokumentasi Tinyurz 0.5: bahasa pemrograman mungil berbasis IdL (Indonesian Language), lebih sederhana dari PleXity.">
 <meta name="theme-color" content="#0b1220">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314b8a6'/%3E%3Ctext x='32' y='44' font-size='34' font-family='monospace' font-weight='700' text-anchor='middle' fill='%230b1220'%3ETy%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b1220">
 <style>
 :root{--bg:#0b1220;--bg2:#101a2e;--card:#14213a;--line:#25375a;--fg:#e6edf7;--mut:#9fb0cc;--ak:#14b8a6;--ak2:#38bdf8;--warn:#f59e0b}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -19,6 +21,8 @@ pre code{background:none;border:0;padding:0}
 nav{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.15rem;color:var(--fg);text-decoration:none;margin-right:auto}
+.logo-img{width:30px;height:30px;border-radius:8px;display:block}
+.hero-logo{display:block;width:min(360px,75%);height:auto;margin:0 auto 18px}
 .logo{width:30px;height:30px;border-radius:8px;background:var(--ak);color:#0b1220;display:grid;place-items:center;font:700 15px ui-monospace,monospace}
 .menu{display:flex;gap:16px;flex-wrap:wrap}.menu a{color:var(--mut);text-decoration:none;font-size:.95rem}.menu a:hover{color:var(--fg)}
 .cek{position:absolute;opacity:0;pointer-events:none}.ikon{display:none;cursor:pointer;font-size:1.6rem;line-height:1;padding:4px 8px}
@@ -75,7 +79,7 @@ main.doc h2{font-size:1.6rem;margin:0 0 10px}main.doc h3{margin:22px 0 8px}main.
 <body>
 <nav>
 <div class="wrap">
-<a class="brand" href="index.html#atas"><span class="logo">Ty</span> Tinyurz</a>
+<a class="brand" href="index.html#atas"><img class="logo-img" src="icon-64.png" width="30" height="30" alt=""> Tinyurz</a>
 <input type="checkbox" id="cek" class="cek" aria-label="Buka menu"><label for="cek" class="ikon" aria-hidden="true">&#9776;</label>
 <div class="menu"><a href="index.html#jenis">Dua jenis</a><a href="index.html#contoh">Contoh</a><a href="index.html#coba">Coba</a><a href="dokumentasi.html">Dokumentasi</a><a href="index.html#mulai">Mulai</a></div>
 </div>
@@ -83,14 +87,14 @@ main.doc h2{font-size:1.6rem;margin:0 0 10px}main.doc h3{margin:22px 0 8px}main.
 <div class="wrap">
 <details class="mobtoc"><summary>Daftar isi</summary><a href="#pengantar">Pengantar</a><a href="#idl">Dasar: IdL</a><a href="#mulai">Mulai cepat</a><a href="#dasar">Dasar bahasa</a><a href="#cabang">Percabangan</a><a href="#ulang">Perulangan</a><a href="#fungsi">Fungsi</a><a href="#galat">Menangani galat</a><a href="#mandiri">Tinyurz (mandiri)</a><a href="#sc">TinyurzScript (web)</a><a href="#inti">Inti Tinyurz</a><a href="#jalan">Menjalankan</a><a href="#bandingan">Tinyurz dan PleXity</a><a href="#rilis">Catatan rilis</a><a href="#tanya">Tanya jawab</a></details>
 <div class="layout">
-<aside class="toc" aria-label="Daftar isi"><h4>Dokumentasi 0.3</h4><a href="#pengantar">Pengantar</a><a href="#idl">Dasar: IdL</a><a href="#mulai">Mulai cepat</a><a href="#dasar">Dasar bahasa</a><a href="#cabang">Percabangan</a><a href="#ulang">Perulangan</a><a href="#fungsi">Fungsi</a><a href="#galat">Menangani galat</a><a href="#mandiri">Tinyurz (mandiri)</a><a href="#sc">TinyurzScript (web)</a><a href="#inti">Inti Tinyurz</a><a href="#jalan">Menjalankan</a><a href="#bandingan">Tinyurz dan PleXity</a><a href="#rilis">Catatan rilis</a><a href="#tanya">Tanya jawab</a></aside>
+<aside class="toc" aria-label="Daftar isi"><h4>Dokumentasi 0.5</h4><a href="#pengantar">Pengantar</a><a href="#idl">Dasar: IdL</a><a href="#mulai">Mulai cepat</a><a href="#dasar">Dasar bahasa</a><a href="#cabang">Percabangan</a><a href="#ulang">Perulangan</a><a href="#fungsi">Fungsi</a><a href="#galat">Menangani galat</a><a href="#mandiri">Tinyurz (mandiri)</a><a href="#sc">TinyurzScript (web)</a><a href="#inti">Inti Tinyurz</a><a href="#jalan">Menjalankan</a><a href="#bandingan">Tinyurz dan PleXity</a><a href="#rilis">Catatan rilis</a><a href="#tanya">Tanya jawab</a></aside>
 <main class="doc">
-<span class="badge">Tinyurz 0.3 &middot; berkas .tyz</span>
+<span class="badge">Tinyurz 0.5 &middot; berkas .tyz</span>
 <section id="pengantar"><h2>Pengantar</h2><p><b>Tinyurz</b> adalah bahasa pemrograman <b>mungil</b> berbasis <b>IdL (Indonesian Language)</b> yang <b>lebih sederhana dari PleXity</b>. Kata kunci, perintah, dan pesan galatnya berbahasa Indonesia; blok ditulis dengan indentasi; dan jumlah fitur intinya sengaja dibuat kecil supaya cepat dipelajari.</p>
 <p>Berkasnya berekstensi <code>.tyz</code>. Ada dua jenis, dibedakan baris pertama (shebang):</p>
 <ul><li><code>#!/Tinyurz</code>: <b>Tinyurz</b>, bahasa mandiri untuk program konsol, berkas, dan peladen (seperti skrip Node.js).</li>
 <li><code>#!/TinyurzScript</code>: <b>TinyurzScript</b> (TinyurzSc), skrip halaman web yang berjalan bersama PleXity Web.</li></ul>
-<p>Versi sekarang: <b>Tinyurz 0.3</b>. Tinyurz dikompilasi ke PleXity dan dijalankan oleh mesin yang sama; satu baris Tinyurz menjadi satu baris PleXity, sehingga nomor baris pada pesan galat tetap tepat.</p></section><section id="idl"><h2>Dasar: IdL</h2><p><b>IdL (Indonesian Language)</b> adalah dasar rancangan Tinyurz: bahasa pemrograman yang dibangun dari kata dan kebiasaan bahasa Indonesia. Prinsip yang dipakai Tinyurz:</p>
+<p>Versi sekarang: <b>Tinyurz 0.5</b>. Tinyurz dikompilasi ke PleXity dan dijalankan oleh mesin yang sama; satu baris Tinyurz menjadi satu baris PleXity, sehingga nomor baris pada pesan galat tetap tepat.</p></section><section id="idl"><h2>Dasar: IdL</h2><p><b>IdL (Indonesian Language)</b> adalah dasar rancangan Tinyurz: bahasa pemrograman yang dibangun dari kata dan kebiasaan bahasa Indonesia. Prinsip yang dipakai Tinyurz:</p>
 <ol><li><b>Kata Indonesia.</b> <code>jika</code>, <code>selama</code>, <code>untuk</code>, <code>kembali</code>, <code>cetak</code>, <code>tanya</code>. Kode terbaca seperti kalimat.</li>
 <li><b>Sedikit simbol.</b> Blok memakai indentasi, tanpa kurung kurawal, tanpa titik koma, tanpa deklarasi tipe.</li>
 <li><b>Inti kecil.</b> Hanya 26 kata kunci inti (lihat <a href="#inti">Inti Tinyurz</a>). Fitur rumit tidak ada, dan pesan galatnya menjelaskan hal itu.</li>
@@ -186,6 +190,7 @@ tangkap e
 <tr><td><code>baca("f.txt")</code>, <code>ada("f.txt")</code></td><td>membaca berkas, memeriksa keberadaannya</td></tr>
 <tr><td><code>simpan_ke "f.txt" isi</code></td><td>menulis berkas (menimpa)</td></tr>
 <tr><td><code>tambah_ke "f.txt" isi</code></td><td>menambah di akhir berkas</td></tr>
+<tr><td><code>pakai "alat.tyz" nama1, nama2</code></td><td>memuat fungsi dari berkas <code>.tyz</code> lain</td></tr>
 <tr><td><code>layani PORT</code></td><td>blok peladen; rute <code>ambil</code>, <code>kirim</code>, <code>ubah</code>, <code>tambal</code>, <code>hapus</code> + alamat</td></tr></tbody></table></div>
 <h3>Berkas</h3><pre><code>#!/Tinyurz
 simpan_ke "catatan-doc.txt" "Baris pertama\n"
@@ -194,6 +199,16 @@ jika ada("catatan-doc.txt")
     isi = baca("catatan-doc.txt")
     cetak "Isi ({isi.panjang()} karakter):"
     cetak isi
+</code></pre><h3>Memuat berkas lain</h3>
+<p>Hanya berkas <code>.tyz</code> yang bisa dimuat, dan nama yang diambil harus disebut. Tinyurz tidak punya <code>dari ... ambil</code>; <code>pakai</code> adalah penggantinya. TinyurzScript tidak punya <code>pakai</code>.</p><pre><code># alat.tyz
+#!/Tinyurz
+fungsi kuadrat(x)
+    kembali x * x
+
+# halo.tyz
+#!/Tinyurz
+pakai "alat.tyz" kuadrat
+cetak kuadrat(7)
 </code></pre><h3>Peladen</h3>
 <p>Di dalam rute tersedia <code>p</code> (permintaan lengkap), <code>parameter</code> (misalnya dari <code>/halo/:nama</code>), <code>kueri</code> (<code>?a=1</code>), <code>data</code> (JSON masuk), dan <code>formulir</code>. Mengembalikan teks menjawab teks; mengembalikan kamus menjawab JSON. Satu blok <code>layani</code> per berkas, dan peladen nyata butuh Node.js.</p><pre><code>#!/Tinyurz
 layani 3917
@@ -216,7 +231,7 @@ layani 3917
 <li><code>tiap 1 detik</code> berulang (minimal 50 milidetik), <code>nanti 2.5 detik</code> sekali setelah jeda.</li></ul>
 <p>Di dalam blok <code>saat</code> tersedia <code>isian</code> (isi kolom atau status centang) dan <code>tombol_tekan</code> (tombol keyboard).</p>
 <h3>Selektor dan perintah</h3>
-<p><code>@id</code> menunjuk elemen ber-id; <code>@.kelas</code> menunjuk semua elemen berkelas. Perintah: <code>isi @x nilai</code>, <code>atur @x nilai</code> (nilai kolom), <code>html @x teks</code>, <code>tambah @x teks</code>, <code>tampil @x</code>, <code>sembunyi @x</code>, <code>fokus @x</code>, <code>gulir @x</code>, <code>beri_kelas @x "nama"</code>, <code>cabut_kelas</code>, <code>ganti_kelas</code>. Pembaca dalam ekspresi: <code>nilai @x</code> (nilai kolom) dan <code>teks @x</code> (teks elemen).</p>
+<p><code>@id</code> menunjuk elemen ber-id; <code>@.kelas</code> menunjuk semua elemen berkelas. Perintah: <code>isi @x nilai</code>, <code>atur @x nilai</code> (nilai kolom), <code>html @x teks</code>, <code>tambah @x teks</code>, <code>tampil @x</code>, <code>sembunyi @x</code>, <code>fokus @x</code>, <code>gulir @x</code>, <code>beri_kelas @x "nama"</code>, <code>cabut_kelas</code>, <code>ganti_kelas</code>, <code>buang @x</code> (menghapus elemen dari halaman), <code>kosongkan @x</code> (mengosongkan isinya). Pembaca dalam ekspresi: <code>nilai @x</code> (nilai kolom) dan <code>teks @x</code> (teks elemen).</p>
 <h3>Contoh</h3><pre><code>#!/TinyurzScript
 n = 0
 saat klik @tambah
@@ -264,28 +279,39 @@ tiap 1 detik
 <tr><td><code>dengan</code>, <code>akhirnya</code>, <code>sukses</code></td><td><code>coba</code> dan <code>tangkap</code></td></tr>
 <tr><td><code>tetap</code>, <code>umum</code>, <code>luar</code>, <code>hapuskan</code></td><td>variabel biasa (variabel luar ikut berubah otomatis)</td></tr>
 <tr><td><code>uji</code>, <code>pastikan</code></td><td><code>jika</code> dan <code>lempar</code></td></tr>
-<tr><td><code>dari ... ambil</code>, <code>ambil</code> (impor)</td><td>satu berkas per program</td></tr>
+<tr><td><code>dari ... ambil</code>, <code>ambil</code> (impor)</td><td><code>pakai "berkas.tyz" nama</code> (khusus mandiri)</td></tr>
 <tr><td><code>akhir</code></td><td>indentasi</td></tr></tbody></table></div>
-<p>Di PleXity, <code>tyz.inti()</code> mengembalikan daftar kata inti. Modul bawaan PleXity (acak, waktu, matematika, json, dan lainnya) pada 0.3 belum dibatasi.</p></section><section id="jalan"><h2>Menjalankan</h2><ul><li><b>CLI:</b> <code>node plexity-node/tinyurz.js berkas.tyz [argumen]</code>. Pilihan: <code>--cek</code> (periksa sintaks), <code>--ke-pxy</code> (lihat hasil kompilasi), <code>--versi</code>.</li>
+<h3>Modul</h3><p>Tinyurz hanya menyertakan lima modul: <code>acak</code>, <code>waktu</code>, <code>tanggal</code>, <code>matematika</code>, dan <code>json</code>. Modul lain ditolak dengan galat yang menyarankan PleXity:</p><pre><code>#!/Tinyurz
+musik.nada(440)
+
+# Tinyurz tidak menyertakan modul 'musik'. Modul Tinyurz hanya:
+# acak, waktu, tanggal, matematika, json. ...
+</code></pre><p>Nama modul yang dipakai sebagai nama variabel tetap boleh asal diberi nilai di berkas itu (misalnya <code>kata = "abc"</code> atau parameter <code>fungsi f(peta)</code>). Nama modul di dalam teks, komentar, atau sesudah titik (<code>data.url</code>) tidak diperiksa.</p><p>Di PleXity, <code>tyz.inti()</code> mengembalikan daftar kata inti dan <code>tyz.modul()</code> daftar modul Tinyurz.</p></section><section id="jalan"><h2>Menjalankan</h2><ul><li><b>CLI:</b> <code>node plexity-node/tinyurz.js berkas.tyz [argumen]</code>. Pilihan: <code>--cek</code> (periksa sintaks), <code>--ke-pxy</code> (lihat hasil kompilasi), <code>--versi</code>.</li>
+<li><b>Konsol dan alat:</b> <code>tinyurz repl</code> (konsol interaktif; blok diakhiri baris kosong, <code>.reset</code>, <code>.keluar</code>), <code>tinyurz rapikan &lt;berkas|folder&gt; [--tulis|--periksa]</code> (merapikan indentasi), <code>tinyurz baru nama</code> (halo.tyz + alat.tyz) dan <code>tinyurz baru nama --web</code> (halaman web dengan TinyurzScript).</li>
 <li><b>Compiler PleXity:</b> berkas <code>.tyz</code> dijalankan sesuai baris pertamanya; tanpa baris pertama dianggap Tinyurz.</li>
 <li><b>Halaman web:</b> lihat bagian TinyurzScript. Tanpa baris pertama, skrip di halaman dianggap TinyurzScript.</li>
-<li><b>Di PleXity:</b> <code>tyz.jenis(kode)</code> (<code>"Tinyurz"</code>, <code>"TinyurzScript"</code>, atau kosong), <code>tyz.ke_pxy(kode, "mandiri")</code> atau <code>"sc"</code>, <code>tyz.inti()</code>, <code>tyz.versi()</code>.</li></ul>
+<li><b>Di PleXity:</b> <code>tyz.jenis(kode)</code> (<code>"Tinyurz"</code>, <code>"TinyurzScript"</code>, atau kosong), <code>tyz.ke_pxy(kode, "mandiri")</code> atau <code>"sc"</code>, <code>tyz.inti()</code>, <code>tyz.modul()</code>, <code>tyz.versi()</code>.</li></ul>
 <p>Berkas lama dengan baris pertama <code>#!tinyurz</code> (dari Tinyurz 0.1) tetap dikenali sebagai TinyurzScript.</p></section><section id="bandingan"><h2>Tinyurz dan PleXity</h2><div class="scroll"><table><thead><tr><th></th><th>Tinyurz</th><th>PleXity</th></tr></thead><tbody>
 <tr><td>Tujuan</td><td>bahasa mungil, mudah dipelajari</td><td>bahasa lengkap dengan banyak modul</td></tr>
 <tr><td>Kata kunci</td><td>26 inti</td><td>lebih dari 50 (kelas, generator, async, impor, dan lainnya)</td></tr>
 <tr><td>Berkas</td><td><code>.tyz</code></td><td><code>.pxy</code></td></tr>
+<tr><td>Modul</td><td>5 modul</td><td>puluhan modul</td></tr>
+<tr><td>Memuat berkas</td><td><code>pakai</code> (hanya <code>.tyz</code>)</td><td><code>dari ... ambil</code></td></tr>
 <tr><td>Mesin</td><td>dikompilasi ke PleXity</td><td>mesin sendiri</td></tr>
 <tr><td>Web</td><td>TinyurzScript: <code>saat</code>, <code>@id</code>, <code>isi</code></td><td>modul <code>dom</code>, <code>situs</code>, dan blok <code>ketika</code></td></tr>
 <tr><td>Peladen</td><td>blok <code>layani</code></td><td>modul <code>peladen</code> lengkap</td></tr></tbody></table></div>
-<p>Aturan praktis: mulai dari Tinyurz; pindah ke PleXity saat butuh kelas, modul khusus, atau fitur lanjutan.</p></section><section id="rilis"><h2>Catatan rilis</h2><ul><li><b>0.3</b> (PleXity 10.9.1): inti mungil 26 kata kunci dengan galat penjelas untuk fitur PleXity yang tidak ada, <code>tyz.inti()</code>, dan dokumentasi lengkap.</li>
+<p>Aturan praktis: mulai dari Tinyurz; pindah ke PleXity saat butuh kelas, modul khusus, atau fitur lanjutan.</p></section><section id="rilis"><h2>Catatan rilis</h2><ul><li><b>0.5</b> (PleXity 11 DF5): modul dibatasi menjadi lima (<code>acak</code>, <code>waktu</code>, <code>tanggal</code>, <code>matematika</code>, <code>json</code>), <code>pakai</code> untuk memuat berkas <code>.tyz</code>, <code>buang</code> dan <code>kosongkan</code> di TinyurzScript, <code>tinyurz repl</code>, <code>rapikan</code>, <code>baru</code>, dan <code>tyz.modul()</code>.</li>
+<li><b>0.3</b> (PleXity 10.9.1): inti mungil 26 kata kunci dengan galat penjelas untuk fitur PleXity yang tidak ada, <code>tyz.inti()</code>, dan dokumentasi lengkap.</li>
 <li><b>0.2</b> (PleXity 10.9): dua jenis (<code>#!/Tinyurz</code> dan <code>#!/TinyurzScript</code>), perintah mandiri (<code>cetak</code>, <code>tanya</code>, berkas, <code>layani</code>), pelari <code>tinyurz.js</code>.</li>
-<li><b>0.1</b> (PleXity 10.8): TinyurzScript pertama untuk halaman web.</li></ul></section><section id="tanya"><h2>Tanya jawab</h2><details><summary>Apakah Tinyurz punya mesin sendiri?</summary><p>Belum. Tinyurz dikompilasi ke PleXity dan memakai mesin yang sama. Mesin terpisah adalah tahap pengembangan berikutnya.</p></details>
+<li><b>0.1</b> (PleXity 10.8): TinyurzScript pertama untuk halaman web.</li></ul></section><section id="tanya"><h2>Tanya jawab</h2><details><summary>Modul apa saja yang ada di Tinyurz?</summary><p>Lima: <code>acak</code>, <code>waktu</code>, <code>tanggal</code>, <code>matematika</code>, dan <code>json</code>. Untuk modul lain pakai PleXity.</p></details>
+<details><summary>Bagaimana memecah program Tinyurz jadi beberapa berkas?</summary><p>Pakai <code>pakai "alat.tyz" nama1, nama2</code> pada Tinyurz mandiri. Hanya berkas <code>.tyz</code> yang bisa dimuat.</p></details>
+<details><summary>Apakah Tinyurz punya mesin sendiri?</summary><p>Belum. Tinyurz dikompilasi ke PleXity dan memakai mesin yang sama. Mesin terpisah adalah tahap pengembangan berikutnya.</p></details>
 <details><summary>Apakah Tinyurz dan TinyurzScript sama sintaksnya?</summary><p>Dasarnya sama (variabel, percabangan, perulangan, fungsi, daftar, kamus). Perintah khasnya berbeda, dan perintah milik jenis lain ditolak dengan pesan yang jelas.</p></details>
 <details><summary>Kenapa fitur seperti kelas tidak ada?</summary><p>Karena Tinyurz sengaja dibuat lebih sederhana dari PleXity. Untuk fitur itu pakai PleXity (<code>.pxy</code>).</p></details>
 <details><summary>Bagaimana menulis kurung kurawal di dalam teks?</summary><p>Pakai teks mentah <code>r"..."</code> atau tulis <code>\{</code> dan <code>\}</code>.</p></details></section>
 </main>
 </div>
 </div>
-<footer><div class="wrap">Tinyurz 0.3 &middot; bahasa pemrograman mungil berbasis IdL &middot; dibangun di atas PleXity</div></footer>
+<footer><div class="wrap">Tinyurz 0.5 &middot; bahasa pemrograman mungil berbasis IdL &middot; dibangun di atas PleXity</div></footer>
 </body>
 </html>
